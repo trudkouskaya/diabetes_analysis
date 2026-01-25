@@ -1,5 +1,9 @@
 # Diabetes Data Analysis
 
+**Tableau Public Dashboard:**
+
+https://public.tableau.com/views/Diabetes_Analysis_Story/NationalOverview
+
 ## Overview
 
 This project presents an end-to-end population health analysis of diabetes in the United States using **BRFSS 2024** survey data.
