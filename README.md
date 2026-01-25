@@ -124,3 +124,12 @@ Run notebooks in order
 - [02_brfss_2024_diabetes_sqlite_insert_generator.ipynb](notebooks/02_brfss_2024_diabetes_sqlite_insert_generator.ipynb)
 - [03_brfss_2024_diabetes_sqlite_data_prep.ipynb](notebooks/03_brfss_2024_diabetes_sqlite_data_prep.ipynb)
 - [04_brfss_2024_diabetes_eda_tableau_prep.ipynb](notebooks/04_brfss_2024_diabetes_eda_tableau_prep.ipynb)
+
+### Dashboards
+![National_Overview](images/diabetes_01_national_overview.png)
+
+![Disparities](images/diabetes_02_disparities.png)
+
+![Care_Gaps](images/diabetes_03_care_gaps.png)
+
+![Outcomes](images/diabetes_04_outcomes.png)
