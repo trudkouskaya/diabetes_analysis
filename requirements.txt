@@ -9,9 +9,3 @@ seaborn>=0.12
 # Jupyter environment
 jupyter
 ipykernel
-
-# SQL / database
-sqlalchemy>=2.0
-
-# Utilities
-python-dateutil
