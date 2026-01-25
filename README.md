@@ -35,7 +35,7 @@ Together, these questions frame diabetes not only as a clinical condition, but a
 
 - **Jupyter Notebook**
 
-- **SQL**
+- **SQLite**
 
 - **Tableau (dashboards)**
 
@@ -47,31 +47,25 @@ Together, these questions frame diabetes not only as a clinical condition, but a
 diabetes_analysis/
 │
 ├── notebooks/
-│   ├── brfss_2024_diabetes_01_data_cleaning.ipynb          # Data cleaning and preprocessing
-│   ├── brfss_2024_diabetes_02_sql_export.ipynb             # Exploratory data analysis
-│   └── brfss_2024_diabetes_03_eda_tableau_prep.ipynb       # Final analysis and insights
+│   ├── 01_brfss_2024_diabetes_data_cleaning.ipynb           # Data cleaning and preprocessing
+│   ├── 02_brfss_2024_diabetes_sqlite_insert_generator.ipynb # Exploratory data analysis
+│   ├── 03_brfss_2024_diabetes_sqlite_data_prep.ipynb        # Exploratory data analysis
+│   └── 04_brfss_2024_diabetes_eda_tableau_prep.ipynb        # Final analysis and insights
 │
 ├── sql/
-│   ├── 01_create_tables.sql                                # Create database tables
-│   ├── 02_insert_diabetes_part1.sql                        # Load cleaned data into database
-│   ├── 02_insert_diabetes_part2.sql  
-│   ├── 02_insert_diabetes_part3.sql  
-│   ├── 02_insert_diabetes_part4.sql  
-│   ├── 02_insert_diabetes_part5.sql  
-│   ├── 02_insert_diabetes_part6.sql  
-│   ├── 02_insert_diabetes_part7.sql  
-│   ├── 02_insert_diabetes_part8.sql  
-│   ├── 02_insert_diabetes_part9.sql  
-│   ├── 02_insert_diabetes_part10.sql  
-│   └── 03_update_diabetes.sql                              # Update SQL queries
+│   ├── 01_create_tables.sql                                 # Create db tables
+│   ├── 02_insert_diabetes.sql                               # Load cleaned data into db (populated from 02_brfss_2024_diabetes_sqlite_insert_generator.ipynb )
+│   ├── 03_update_diabetes.sql                               # Update SQL queries
+│   └── 04_select_diabetes.sql                               # Select SQL queries
 │
 ├── data/
-│   ├── raw/                                                # Original BRFSS data
-│   └── processed/                                          # Cleaned and transformed data
+│   ├── processed/                                           # Cleaned and transformed data
+│   ├── source/                                              # Original BRFSS data
+│   └── stage/                                               # Interim and staging data
 │
 ├── dashboards                                        
-├── images/                                                 # Charts and visuals
-├── requirements.txt                                        # Python dependencies
+├── images/                                                  # Charts and visuals
+├── requirements.txt                                         # Python dependencies
 └── README.md
 ```
 ## Key Takeaways
@@ -88,14 +82,13 @@ diabetes_analysis/
 
 ## Data Notes
 
-Note on dataset size: The **full BRFSS 2024** dataset is **very large and not included in this repository to keep it manageable and secure**.
+The **full BRFSS 2024** dataset is **very large and not included in this repository to keep it manageable and secure**. You can download it from [2024 BRFSS Data \(SAS Transport Format\) \[ZIP – 64.3 MB\]](https://www.cdc.gov/brfss/annual_data/2024/files/LLCP2024XPT.zip).
 
-The repository contains a sample dataset (data/processed/brfss2024_sample.csv) sufficient to run all notebooks and reproduce analysis.
+The repository contains a sample dataset (data/source/brfss2024_sample.csv) sufficient to run all notebooks and reproduce analysis.
 
 Columns, structure, and preprocessing are consistent with the full dataset.
 
-To run the analysis on the full dataset, download it from the official source (BRFSS 2024
-) and place it in data/raw/. Update file paths in notebooks and SQL scripts accordingly.
+To run the analysis on the full dataset, download it from the official source (BRFSS 2024) and place it in data/raw/. Update file paths in notebooks and SQL scripts accordingly.
 
 Why a sample is used:
 
@@ -106,41 +99,28 @@ Why a sample is used:
 3. Allows recruiters and collaborators to quickly explore project logic without needing huge downloads.
 
 ## How to Run
-
-### Clone the repository:
-```bash
+Clone the repository
+```
 git clone https://github.com/your-username/diabetes_analysis.git
+```
+Move to the project directory
+```
 cd diabetes_analysis
 ```
-### Install dependencies:
+Create and activate a virtual environment
+```
+python -m venv venv && venv\Scripts\activate
+```
+Install dependencies
 ```
 pip install -r requirements.txt
 ```
-### Open Jupyter Notebook
+Open Jupyter Notebook
 ```
 jupyter notebook
 ```
-Run notebooks and sql file in order:
-
-1. brfss_2024_diabetes_01_data_cleaning.ipynb
-2. brfss_2024_diabetes_02_sql_export.ipynb
-3. 01_create_diabetes.sql
-4. 02_insert_diabetes_part1.sql
-5. 02_insert_diabetes_part2.sql
-6. 02_insert_diabetes_part3.sql
-7. 02_insert_diabetes_part4.sql
-8. 02_insert_diabetes_part5.sql
-9. 02_insert_diabetes_part6.sql
-10. 02_insert_diabetes_part7.sql
-11. 02_insert_diabetes_part8.sql
-12. 02_insert_diabetes_part9.sql
-13. 02_insert_diabetes_part10.sql
-14. 03_update_diabetes.sql
-15. brsfss_2024_diabetes_03_eda_tableau_prep.ipynb
-
-## Author
-
-Tatsiana Rudkouskaya
-Data Analyst | Healthcare Analytics | Data Visualization
-
-
+Run notebooks in order
+- [01_brfss_2024_diabetes_data_cleaning.ipynb](notebooks/01_brfss_2024_diabetes_data_cleaning.ipynb)
+- [02_brfss_2024_diabetes_sqlite_insert_generator.ipynb](notebooks/02_brfss_2024_diabetes_sqlite_insert_generator.ipynb)
+- [03_brfss_2024_diabetes_sqlite_data_prep.ipynb](notebooks/03_brfss_2024_diabetes_sqlite_data_prep.ipynb)
+- [04_brfss_2024_diabetes_eda_tableau_prep.ipynb](notebooks/04_brfss_2024_diabetes_eda_tableau_prep.ipynb)
